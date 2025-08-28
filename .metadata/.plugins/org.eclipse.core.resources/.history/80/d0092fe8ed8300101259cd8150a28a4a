@@ -1,0 +1,80 @@
+<%@page import="java.util.List"%>
+<%@page import="exam.TeacherDAO"%>
+<%@page import="exam.TeacherDTO"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<%
+	TeacherDAO dao = new TeacherDAO();
+	List<TeacherDTO> list = dao.getTeacherList();
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body style="margin: 0px;">
+	<%@ include file="header.jsp" %>
+	<section style="display: flex; align-items: center; flex-direction: column;">
+		<h3 style="text-align: center;">강사조회</h3>
+		<form action="">
+			<table border="1">
+				<tr>
+					<td>수강월</td>
+					<td><input type="text" name="resist_month">예)202203</td>
+				</tr>
+				<tr>
+					<td>회원명</td>
+					<td>
+						<select name="c_name">
+							<option>회원명</option>
+							<option value="홍길동">홍길동</option>
+							<option value="장발장">장발장</option>
+							<option value="임꺽정">임꺽정</option>
+							<option value="성춘향">성춘향</option>
+							<option value="이몽룡">이몽룡</option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<td>회원번호</td>
+					<td><input type="text" name="c_no"></td>
+				</tr>
+				<tr>
+					<td>강의장소</td>
+					<td>
+						<input type="radio" name="class_area" value="서울본원">서울본원
+						<input type="radio" name="class_area" value="성남분원">성남분원
+						<input type="radio" name="class_area" value="대전분원">대전분원
+						<input type="radio" name="class_area" value="부산분원">부산분원
+						<input type="radio" name="class_area" value="대구분원">대구분원
+					</td>
+				</tr>
+				<tr>
+					<td>강의명</td>
+					<td>
+						<select>
+							<option>강의신청</option>
+							<option value="초급반">초급반</option>
+							<option value="중급반">중급반</option>
+							<option value="고급반">고급반</option>
+							<option value="심화반">심화반</option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<td>수강료</td>
+					<td><input type="text" name="" readonly="readonly">원</td>
+				</tr>
+				<tr>
+					<td colspan="2" align="center">
+						<button type="submit">신청</button>
+						<button>다시쓰기</button>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</section>
+	<%@ include file="footer.jsp" %>
+</body>
+</html>

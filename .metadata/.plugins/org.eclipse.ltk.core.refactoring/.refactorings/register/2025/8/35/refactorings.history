@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;db.sql&apos; to &apos;exam&apos;&#x0D;&#x0A;- Original project: &apos;register&apos;&#x0D;&#x0A;- Destination element: &apos;exam&apos;&#x0D;&#x0A;- Original element: &apos;db.sql&apos;" description="Copy file" element1="src/main/java/DBPKG/db.sql" files="1" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1756277115577" target="/HRD_04/src/main/java/exam" units="0" version="1.0"/>
+</session>

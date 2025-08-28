@@ -1,0 +1,6 @@
+package exam;
+
+public class DriveDTO {
+	private int drv_start, drv_end, drv_money;
+	private String drv_date, car_no, dept_code;
+}

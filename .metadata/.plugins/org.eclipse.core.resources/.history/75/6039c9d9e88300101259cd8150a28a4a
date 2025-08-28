@@ -1,0 +1,6 @@
+package exam;
+
+public class TeacherDTO {
+	private int class_price;
+	private String teacher_code, teacher_name, class_name, resist_date;
+}

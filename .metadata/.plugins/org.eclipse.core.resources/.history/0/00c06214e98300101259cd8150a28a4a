@@ -1,0 +1,22 @@
+package exam;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+public class TeacherDAO {
+	Connection conn;
+	PreparedStatement ps;
+	ResultSet rs;
+	
+	public Connection getConn() {
+		try {
+			Class.forName("oracle.jdbc.OracleDriver");
+			conn = DriverManager.getConnection("jdbc:oracle:thin:@//localhost:1521/xe", "system", "1234");
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return conn;
+	}
+}

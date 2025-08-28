@@ -1,0 +1,10 @@
+create table tbl_dept(
+	dept_code char(2) primary key,
+	dept_name varchar2(14),
+	dept_offr varchar2(14),
+);
+
+insert into tbl_dept values('10', '영업부', '김영업');
+insert into tbl_dept values('20', '총무부', '이총무');
+insert into tbl_dept values('30', '구매부', '박구매');
+insert into tbl_dept values('40', '개발부', '조개발');

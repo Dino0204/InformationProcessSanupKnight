@@ -1,0 +1,5 @@
+function sub2FormValid(){
+	const arr = ["10001", "10002", "10003", "20001", "20002"];
+	
+	document.sub2Form.c_no.value = arr[document.sub2Form.c_name.value - 1]
+}

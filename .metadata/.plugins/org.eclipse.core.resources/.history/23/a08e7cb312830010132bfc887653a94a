@@ -1,0 +1,6 @@
+package exam;
+
+public class MemberDTO {
+	public String c_id, c_name, l_id;
+	public int credit, week, start_hour, end_hour;
+}

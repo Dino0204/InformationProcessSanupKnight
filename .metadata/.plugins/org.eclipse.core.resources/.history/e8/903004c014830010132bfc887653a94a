@@ -1,0 +1,50 @@
+package exam;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+public class MemberDAO {
+	private Connection conn;
+	private PreparedStatement ps;
+	private ResultSet rs;
+	
+	public Connection getConn() {
+		try {
+			Class.forName("oracle.jdbc.OracleDriver");
+			conn = DriverManager.getConnection("jdbc:oracle:thin:@//localhost:1521/xe", "system",  "1234");
+			
+		}catch(Exception e){
+			e.printStackTrace();
+		}
+		return conn;
+	}
+	
+	public void dbClose() {
+		try {
+			if(rs != null) rs.close();
+			if(ps != null) ps.close();
+			if(conn != null) conn.close();
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void getLectureList() {
+		conn = getConn();
+		String sql = "select * from tbl_course_202301";
+		List list = '';
+		
+		try {
+			ps = conn.prepareStatement(sql);
+			rs = ps.executeQuery();
+			
+		} catch(Exception e){
+			
+		}finally {
+			
+		}
+	}
+}

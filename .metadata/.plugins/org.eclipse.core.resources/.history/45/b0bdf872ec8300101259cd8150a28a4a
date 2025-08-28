@@ -1,0 +1,55 @@
+<%@page import="java.util.List"%>
+<%@page import="exam.TeacherDAO"%>
+<%@page import="exam.TeacherDTO"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<%
+	TeacherDAO dao = new TeacherDAO();
+	List<TeacherDTO> list = dao.getTeacherList();
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body style="margin: 0px;">
+	<%@ include file="header.jsp" %>
+	<section style="display: flex; align-items: center; flex-direction: column;">
+		<h3 style="text-align: center;">강사조회</h3>
+		<table border="1">
+			<tr>
+				<td>수강월</td>
+				<td><input type="text" name=""></td>
+			</tr>
+			<tr>
+				<td>수강월</td>
+				<td><input type="text" name=""></td>
+			</tr>
+			<tr>
+				<td>수강월</td>
+				<td><input type="text" name=""></td>
+			</tr>
+			<tr>
+				<td>수강월</td>
+				<td><input type="text" name=""></td>
+			</tr>
+			<tr>
+				<td>수강월</td>
+				<td><input type="text" name=""></td>
+			</tr>
+			<tr>
+				<td>수강월</td>
+				<td><input type="text" name=""></td>
+			</tr>
+			<tr>
+				<td colspan="2" align="center">
+					<button type="submit">수강신청</button>
+					<button>다시쓰기</button>
+				</td>
+			</tr>
+		</table>
+	</section>
+	<%@ include file="footer.jsp" %>
+</body>
+</html>

@@ -1,0 +1,5 @@
+function sub2FormCname(){
+	document.sub2Form.c_no.value = document.sub2Form.c_name.value
+}
+
+function sub2Form

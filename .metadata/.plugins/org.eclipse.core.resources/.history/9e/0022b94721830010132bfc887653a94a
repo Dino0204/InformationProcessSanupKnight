@@ -1,0 +1,88 @@
+package exam;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MemberDAO {
+	private Connection conn;
+	private PreparedStatement ps;
+	private ResultSet rs;
+	
+	public Connection getConn() {
+		try {
+			Class.forName("oracle.jdbc.OracleDriver");
+			conn = DriverManager.getConnection("jdbc:oracle:thin:@//localhost:1521/xe", "system",  "1234");
+			
+		}catch(Exception e){
+			e.printStackTrace();
+		}
+		return conn;
+	}
+	
+	public void dbClose() {
+		try {
+			if(rs != null) rs.close();
+			if(ps != null) ps.close();
+			if(conn != null) conn.close();
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public List<MemberDTO> getLectureList() {
+		conn = getConn();
+		String sql = "select * from tbl_course_202301 order by c_id asc";
+		List<MemberDTO> list = new ArrayList<MemberDTO>();
+		
+		try {
+			ps = conn.prepareStatement(sql);
+			rs = ps.executeQuery();
+			
+			while(rs.next()) {
+				MemberDTO dto = new MemberDTO();
+				dto.setC_id(rs.getString("c_id"));
+				dto.setC_name(rs.getString("c_name"));
+				dto.setCredit(rs.getInt("credit"));
+
+				String lecturer = rs.getString("l_id");
+				if(lecturer.contentEquals("1")) lecturer = "김교수";
+				else if(lecturer.contentEquals("2")) lecturer = "이교수";
+				else if(lecturer.contentEquals("3")) lecturer = "박교수";
+				else if(lecturer.contentEquals("4")) lecturer = "우교수";
+				else if(lecturer.contentEquals("5")) lecturer = "최교수";
+				else if(lecturer.contentEquals("6")) lecturer = "임교수";
+				dto.setL_id(lecturer);
+				
+				dto.setWeek(rs.getInt("week"));
+				dto.setStart_hour(rs.getInt("start_hour"));
+				dto.setEnd_hour(rs.getInt("end_hour"));
+				
+				list.add(dto);
+			}
+			
+		} catch(Exception e){
+			e.printStackTrace();
+		}finally {
+			dbClose();
+		}
+		return list;
+	}
+
+	public void deleteLecture(String c_id) {
+		conn = getConn();
+		String sql = "delete from tbl_course_202301 where c_id = ?";
+		
+		try {
+			ps = conn.prepareStatement(sql);
+			rs = ps.executeQuery();
+			
+		} catch (Exception e) {
+
+		}
+	}
+}

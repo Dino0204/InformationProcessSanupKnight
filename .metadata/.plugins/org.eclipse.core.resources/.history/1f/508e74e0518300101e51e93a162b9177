@@ -1,0 +1,6 @@
+package exam;
+
+public class CarDTO {
+	private String car_no, car_model, car_company, car_date;
+	
+}

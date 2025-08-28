@@ -1,0 +1,45 @@
+function sub2FormCname(){
+	document.sub2Form.c_no.value = document.sub2Form.c_name.value
+}
+
+function sub2FormClsName(){
+	document.sub2Form.tuition.value = document.sub2Form.class_name.value
+}
+
+function sub2FormValid(){
+	const resist_month = document.sub2Form.resist_month;
+	const c_no = document.sub2Form.c_no;
+	const class_area = document.sub2Form.class_area;
+	const tuition = document.sub2Form.tuition;
+	
+	if(resist_month.value.trim().length == 0){
+		alert("수강월이 입력되지 않았습니다.");
+		resist_month.focus();
+		event.preventDefault();
+		return false;
+	}
+	if(c_no.value.trim().length == 0){
+		alert("회원명이 입력되지 않았습니다.");
+		c_no.focus();
+		event.preventDefault();
+		return false;
+	}
+	if(class_area.value.trim().length == 0){
+		alert("강의장소가 선택되지 않았습니다 .");
+		class_area.focus();
+		event.preventDefault();
+		return false;
+	}
+	if(tuition.value.trim().length == 0){
+		alert("강의명이 선택되지 않았습니다.");
+		tuition.focus();
+		event.preventDefault();
+		return false;
+	}
+}
+
+function sub2FormReset(){
+	document.sub2Form.reset();
+	event.preventDefault();
+
+}

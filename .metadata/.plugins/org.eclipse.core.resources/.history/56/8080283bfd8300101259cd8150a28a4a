@@ -1,0 +1,21 @@
+function sub2FormCname(){
+	document.sub2Form.c_no.value = document.sub2Form.c_name.value
+}
+
+function sub2FormClsName(){
+	document.sub2Form.tuition.value = document.sub2Form.class_name.value
+}
+
+function sub2FormValid(){
+	const resist_month = document.sub2Form.resist_month;
+	const c_no = document.sub2Form.c_no;
+	const class_area = document.sub2Form.class_area;
+	const tuition = document.sub2Form.tuition;
+	
+	if(resist_month.value == null){
+		alert("수강월이 입력되지 않았습니다 ")
+		resist_month.focus();
+		event.preventDefault();
+		return false;
+	}
+}

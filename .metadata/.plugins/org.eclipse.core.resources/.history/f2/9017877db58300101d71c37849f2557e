@@ -1,0 +1,16 @@
+function sub2FormValid (){
+	var drv_date = document.sub2Form.drv_date.value;
+	var car_no = document.sub2Form.car_no.value;
+	var drv_start = document.sub2Form.drv_start.value;
+	var drv_end = document.sub2Form.drv_end.value;
+	var dept_code = document.sub2Form.dept_code.value;
+	var drv_money = document.sub2Form.drv_money.value;
+
+	if(drv_date.length == 0){
+		alert(" 주행일자가 입력되지 않았습니다! ")
+		return false;
+	}
+	
+	console.log(drv_date);
+	
+}

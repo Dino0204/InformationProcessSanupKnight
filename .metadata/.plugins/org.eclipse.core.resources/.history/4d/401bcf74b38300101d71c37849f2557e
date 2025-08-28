@@ -1,0 +1,6 @@
+package exam;
+
+public class DeptDTO {
+	private int drv_total, total_money;
+	private String dept_code, dept_name;
+}

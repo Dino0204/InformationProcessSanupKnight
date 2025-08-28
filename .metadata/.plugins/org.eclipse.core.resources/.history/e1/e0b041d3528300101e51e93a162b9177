@@ -1,0 +1,13 @@
+package exam;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+public class CarDAO {
+	Connection conn;
+	PreparedStatement ps;
+	ResultSet rs;
+	
+	
+}

@@ -1,0 +1,16 @@
+<%@page import="exam.DriveDTO"%>
+<%@page import="exam.CarDTO"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%
+	request.setCharacterEncoding("utf-8");
+	
+	DriveDTO dto = new DriveDTO();
+	
+	dto.setDrv_date(request.getParameter("drv_date"));
+	dto.setCar_no(request.getParameter("car_no"));
+	
+	
+
+	
+%>

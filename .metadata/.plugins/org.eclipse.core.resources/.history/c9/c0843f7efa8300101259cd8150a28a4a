@@ -1,0 +1,5 @@
+function sub2FormValid()
+	console.log(document.sub2Form.c_name.value)
+	if(document.sub2Form.c_name.value)
+	console.log(document.sub2Form.c_name.value)
+}

@@ -1,0 +1,3 @@
+function sub2FormValid(){
+	console.log(document.sub2Form.c_name.value)
+}

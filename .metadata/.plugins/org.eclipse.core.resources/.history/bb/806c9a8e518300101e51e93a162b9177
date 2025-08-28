@@ -1,0 +1,21 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body style="margin: 0px;">
+	<%@ include file="header.jsp" %>
+	<section style="padding: 20px;">
+		<h3 style="text-align: center;">차량조회</h3>
+		<table>
+			<tr>
+				<th>차량번호</th>
+			</tr>
+		</table>
+	</section>
+	<%@ include file="footer.jsp" %>
+</body>
+</html>

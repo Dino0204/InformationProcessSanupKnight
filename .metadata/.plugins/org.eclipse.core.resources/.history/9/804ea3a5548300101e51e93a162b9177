@@ -1,0 +1,49 @@
+package exam;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.List;
+
+public class CarDAO {
+	Connection conn;
+	PreparedStatement ps;
+	ResultSet rs;
+
+	public Connection getConn() {
+		try {
+			Class.forName("oracle.jdbc.OracleDriver");
+			conn = DriverManager.getConnection("jdbc:oracle:thin:@//localhost:1521/xe", "system", "1234");
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return conn;
+
+	}
+	
+	public void dbClose() {
+		try {
+			if(rs != null) rs.close();
+			if(ps != null) ps.close();
+			if(conn != null) conn.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	public List<CarDTO> getCarList(){
+		conn = getConn();
+		String sql = "select * from tbl_car order by car_no asc";
+		try {
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}finally {
+			
+		}
+	}
+	
+}

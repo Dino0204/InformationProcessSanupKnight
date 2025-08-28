@@ -1,0 +1,42 @@
+function sub2FormValid (){
+	var drv_date = document.sub2Form.drv_date;
+	var car_no = document.sub2Form.car_no;
+	var drv_start = document.sub2Form.drv_start;
+	var drv_end = document.sub2Form.drv_end;
+	var dept_code = document.sub2Form.dept_code;
+	var drv_money = document.sub2Form.drv_money;
+
+	if(drv_date.value.length == 0){
+		alert("주행일자가 입력되지 않았습니다!");
+		drv_date.focus();
+		return false;
+	}
+	if(car_no.value.length == 0){
+		alert("차량번호가 입력되지 않았습니다!");
+		car_no.focus();
+		return false;
+	}
+	if(drv_start.value.length == 0){
+		alert("출발Km가 입력되지 않았습니다!");
+		drv_start.focus();
+		return false;
+	}
+	if(drv_end.value.length == 0){
+		alert("도착km가 입력되지 않았습니다!");
+		drv_end.focus();
+		return false;
+	}
+	if(dept_code.value.length == 0){
+		alert("부서코드가 선택되지 않았습니다! ");
+		dept_code.focus();
+		return false;
+	}
+	if(drv_money.value.length == 0){
+		alert(" 주행일자가 입력되지 않았습니다! ");
+		drv_money.focus();
+		return false;
+	}
+	
+	console.log(drv_date);
+	
+}

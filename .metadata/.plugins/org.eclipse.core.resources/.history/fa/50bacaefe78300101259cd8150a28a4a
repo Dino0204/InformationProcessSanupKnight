@@ -1,0 +1,30 @@
+create table TBL_TEACHER_202201(
+	TEACHER_CODE CHAR(3) primary key, 
+	TEACHER_NAME VARCHAR2(15),
+	CLASS_NAME VARCHAR2(20),
+	CLASS_PRICE NUMBER(8)
+	TEACH_RESIST_DATE VARCHAR2(8)
+);
+
+create table TBL_MEMBER_202201(
+	C_NO CHAR(5) primary key,
+	C_NAME VARCHAR2(15),
+	PHONE VARCHAR2(11),
+	ADDRESS VARCHAR2(50),
+	GRADE VARCHAR2(6)
+);
+
+create table TBL_CLASS_202201(
+	RESIST_MONTH VARCHAR2(6),
+	C_NO CHAR(5),
+	CLASS_AREA VARCHAR2(15),
+	TUITION NUMBER(8),
+	TEACHER_CODE CHAR(3),
+	primary key(RESIST_MONTH, C_NO)
+);
+
+insert into tbl_teacher_202201('100', '이초급', '초급반', 100000, '20220101');
+insert into tbl_teacher_202201('200', '김중급', '중급반', 200000, '20220102');
+insert into tbl_teacher_202201('300', '박고급', '고급반', 300000, '20220103');
+insert into tbl_teacher_202201('400', '정심화', '심화반', 400000, '20220104');
+
