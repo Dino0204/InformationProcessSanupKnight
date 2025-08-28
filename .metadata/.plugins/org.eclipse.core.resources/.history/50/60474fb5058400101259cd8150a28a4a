@@ -1,0 +1,6 @@
+package exam;
+
+public class MemberDTO {
+	private int tuition;
+	private String resist_month, c_no, c_name, class_name, class_area, grade;
+}

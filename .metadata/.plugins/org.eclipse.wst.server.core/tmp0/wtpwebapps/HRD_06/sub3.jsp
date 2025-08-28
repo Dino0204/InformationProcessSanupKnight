@@ -1,3 +1,4 @@
+<%@page import="exam.MemberDTO"%>
 <%@page import="java.util.List"%>
 <%@page import="exam.TeacherDAO"%>
 <%@page import="exam.TeacherDTO"%>
@@ -5,7 +6,7 @@
 	pageEncoding="UTF-8"%>
 <%
 	TeacherDAO dao = new TeacherDAO();
-	List<TeacherDTO> list = dao.getTeacherList();
+	List<MemberDTO> list = dao.getMemberInfoList();
 %>
 <!DOCTYPE html>
 <html>
@@ -16,22 +17,26 @@
 <body style="margin: 0px;">
 	<%@ include file="header.jsp" %>
 	<section style="display: flex; align-items: center; flex-direction: column;">
-		<h3 style="text-align: center;">강사조회</h3>
-		<table border="1">
+		<h3 style="text-align: center;">회원정보조회</h3>
+		<table border="1" width="80%">
 			<tr>
-				<th>강사코드</th>
-				<th>강사명</th>
+				<th>수강월</th>
+				<th>회원번호</th>
+				<th>회원명</th>
 				<th>강의명</th>
+				<th>강의장소</th>
 				<th>수강료</th>
-				<th>강사자격취득일</th>	
+				<th>등급</th>
 			</tr>
-			<%for(TeacherDTO dto : list){ %>
+			<%for(MemberDTO dto : list){ %>
 			<tr>
-				<td><%=dto.getTeacher_code() %></td>
-				<td><%=dto.getTeacher_name() %></td>
-				<td><%=dto.getClass_name() %></td>
-				<td>₩<%=dto.getFormattedClass_price() %></td>
-				<td><%=dto.getFormattedResist_date() %></td>
+				<td><%=dto.getResist_month()%></td>
+				<td><%=dto.getC_no()%></td>
+				<td><%=dto.getC_name()%></td>
+				<td><%=dto.getClass_name()%></td>
+				<td><%=dto.getClass_area()%></td>
+				<td><%=dto.getTuition()%></td>
+				<td><%=dto.getGrade()%></td>
 			</tr>
 			<%} %>
 		</table>
